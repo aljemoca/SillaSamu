@@ -23,7 +23,7 @@ import pandas as pd
 
 
 def post():
-    logger = True  #Indicar si usamos el logger o mcap cuando ponemos a False
+    logger = False  #Indicar si usamos el logger o mcap cuando ponemos a False
     fichero_salida = 'Resultados.csv'  #Nombre del fichero donde se van acumulando los resultados de los ficheros seleccionados
     sf = SeleccionFichero.SeleccionDirectorio()
     folder_name = sf.main()  # Lee los ficheros de ROS2BAG y LOGGER y los convierte a los csv correspondientes
