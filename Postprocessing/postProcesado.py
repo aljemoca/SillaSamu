@@ -4,6 +4,8 @@ import SeleccionFichero
 import SegmentacionFases
 import comfort
 import webcam
+import comandos
+import latencia
 import SecondaryTask
 import os
 import numpy as  np
@@ -23,7 +25,7 @@ import pandas as pd
 
 
 def post():
-    logger = False  #Indicar si usamos el logger o mcap cuando ponemos a False
+    logger = True   #Indicar si usamos el logger o mcap cuando ponemos a False
     fichero_salida = 'Resultados.csv'  #Nombre del fichero donde se van acumulando los resultados de los ficheros seleccionados
     sf = SeleccionFichero.SeleccionDirectorio()
     folder_name = sf.main()  # Lee los ficheros de ROS2BAG y LOGGER y los convierte a los csv correspondientes
@@ -48,6 +50,21 @@ def post():
     print('----------------------------')
     print(f'Jerk:{jerk},Distancia:{distancia}')
     print('----------------------------')
+    if Modo !=0:
+        com = comandos.comandos()
+        com.main(csv_folder_name,fases,dibujar=False)
+        res = com.leerDatos()
+        print('----------------------------')
+        print(f'Comandos:{res}')
+        print('----------------------------')
+    # lat = latencia.latencia()
+    # lat.main(csv_folder_name,fases,dibujar=False)
+    # res,avg = lat.leerDatos()
+    # print('----------------------------')
+    # print(f'Latencia:{res}, Media:{avg}')
+    # print('----------------------------')
+    # return        
+
     if Exp==0:
         web=webcam.webcam()
         traj = web.main(folder_path=csv_folder_name,fases=fases,display=False )

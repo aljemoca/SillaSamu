@@ -48,12 +48,12 @@ class SegmentacionFases:
  #           if (t>=self.t_inicial) & (t<=self.t_final):
             #print(f'Ent:{ent},Tiempo:{t},EStado:{self.estado}')
                 if self.estado == 0:   #Estado de Reset
-                    if ent==0:
+                    if ent==0:  
                         self.estado =1
                         self.fase = ent
                     if ent==20:
                         self.estado=2
-                        self.fase = 0
+                        self.fase = 1  #Cambiado el 29N
                         t1 = t
                     if ent==50:
                         self.estado=1
@@ -83,6 +83,12 @@ class SegmentacionFases:
                         t2=t
                         self.estado=1
                         self.listaFases.append([self.fase, t1, t2, t2-t1])
+                    if (ent<=10) & (ent!=self.fase):   #Añadido el 29N
+                        t2=t
+                        self.estado=2
+                        self.listaFases.append([self.fase, t1, t2, t2-t1])
+                        self.fase=ent
+                        t1=t2
                     if ent==30:
                         self.estado=0
                         t2=t

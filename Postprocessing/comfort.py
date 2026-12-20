@@ -61,7 +61,7 @@ class comfort:
 
 
     def representa_posicion(self,left,right,dibujar=False):
-        '''ESTO ES FALSO, HAY QUE SABER LA CONVERSIÓN
+        '''
         Supongamos el plano (x,y). La coordenada y representa el avance.
         Los datos del hall representan, a falta de escala, el avance
         de la parte derecha e izquierda de la silla. La coordenada x
